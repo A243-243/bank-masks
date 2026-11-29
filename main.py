@@ -24,31 +24,31 @@ def main()-> None:
 
     Выводит результаты в консоль в формате: «Исходное значение → Результат».
     """
-    # # Тестирование маскирования карты
-    # card_number = "7000792289606361"
-    # masked_card = get_mask_card_number(card_number)
-    # print(f"Карта: {card_number} → {masked_card}")
-    #
-    # # Тестирование маскирования счета
-    # account_number = "73654108430135874305"
-    # masked_account = get_mask_account(account_number)
-    # print(f"Счет: {account_number} → {masked_account}")
-    #
-    # # Тестирование определения типа счет/карта
-    # account_or_card_number = "MasterCard 7158300734726758"
-    # of_card_or_account_type = mask_account_card(account_or_card_number)
-    # print(f"Тип: {account_or_card_number} → {of_card_or_account_type}")
-    #
-    # # Тестирование перевода даты в формат ВВ.ММ.ГГГГ
-    # date_ISO = "2024-03-11T02:26:18.671407"
-    # formatted_date = get_date(date_ISO)
-    # print(f"Дата: {date_ISO} → {formatted_date}")
-    #
+    # Тестирование маскирования карты
+    card_number = "7000792289606361"
+    masked_card = get_mask_card_number(card_number)
+    print(f"Карта: {card_number} → {masked_card}")
+
+    # Тестирование маскирования счета
+    account_number = "73654108430135874305"
+    masked_account = get_mask_account(account_number)
+    print(f"Счет: {account_number} → {masked_account}")
+
+    # Тестирование определения типа счет/карта
+    account_or_card_number = "MasterCard 7158300734726758"
+    of_card_or_account_type = mask_account_card(account_or_card_number)
+    print(f"Тип: {account_or_card_number} → {of_card_or_account_type}")
+
+    # Тестирование перевода даты в формат ВВ.ММ.ГГГГ
+    date_ISO = "2024-03-11T02:26:18.671407"
+    formatted_date = get_date(date_ISO)
+    print(f"Дата: {date_ISO} → {formatted_date}")
+
     # user_data = get_user_input()
     # print(f"Результат: {mask_account_card(user_data)}")
     # print(f"Дата: {get_date('2024-03-11T02:26:18.671407')}")
 
-    # # Тестирование фильтрации валюты
+    # Тестирование фильтрации валюты
     transactions = (
         [
             {
@@ -129,20 +129,20 @@ def main()-> None:
         ]
     )
 
-
-    # usd_transactions = filter_by_currency(transactions, "USD")
-    # print(next(usd_transactions))
-    # print(next(usd_transactions))
-    # print(next(usd_transactions))
+    # Тестирование выбора транзакций по критерию названия валюты
+    usd_transactions = filter_by_currency(transactions, "USD")
+    print(next(usd_transactions))
+    print(next(usd_transactions))
+    print(next(usd_transactions))
     # print(next(usd_transactions))# <- здесь будет ошибка. Это ожидаемо!
 
+    # Тестирование функции выбора описания транзакций
+    descriptions = transaction_descriptions(transactions)
+    for _ in range(5):
+        print(next(descriptions))
 
-    # descriptions = transaction_descriptions(transactions)
-    # for _ in range(5):
-    #     print(next(descriptions))
-
-
-    for card_number in card_number_generator(0, 5):
+    # Тестирование функции генерации номера банковкой карты в формате 0000 0000 0000 0001
+    for card_number in card_number_generator(1, 5):
         print(card_number)
 
 

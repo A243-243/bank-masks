@@ -9,7 +9,9 @@ def filter_by_currency(transactions: list, currency: str) -> Iterator[dict]:
             yield transaction
 
 
-def transaction_descriptions(transactions: list, ) -> Iterator[str]:
+def transaction_descriptions(
+    transactions: list,
+) -> Iterator[str]:
     """Функция выбора описания транзакций."""
 
     for transaction in transactions:
