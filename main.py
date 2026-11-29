@@ -12,6 +12,7 @@
 from src.masks import get_mask_account, get_mask_card_number
 from src.widget import get_date, get_user_input, mask_account_card
 from src.generators import filter_by_currency
+from src.generators import transaction_descriptions
 
 def main()-> None:
     """Запускает демонстрацию работы функций маскирования банковских данных.
@@ -128,11 +129,19 @@ def main()-> None:
     )
 
 
-    usd_transactions = filter_by_currency(transactions, "USD")
-    print(next(usd_transactions))
-    print(next(usd_transactions))
-    print(next(usd_transactions))
-    print(next(usd_transactions))# <- здесь будет ошибка. Это ожидаемо!
+    # usd_transactions = filter_by_currency(transactions, "USD")
+    # print(next(usd_transactions))
+    # print(next(usd_transactions))
+    # print(next(usd_transactions))
+    # print(next(usd_transactions))# <- здесь будет ошибка. Это ожидаемо!
+
+
+    # descriptions = transaction_descriptions(transactions)
+    descriptions = transaction_descriptions(transactions)
+    for _ in range(5):
+        print(next(descriptions))
+
+
 
 
 if __name__ == "__main__":
