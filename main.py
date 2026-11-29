@@ -13,6 +13,7 @@ from src.masks import get_mask_account, get_mask_card_number
 from src.widget import get_date, get_user_input, mask_account_card
 from src.generators import filter_by_currency
 from src.generators import transaction_descriptions
+from src.generators import card_number_generator
 
 def main()-> None:
     """Запускает демонстрацию работы функций маскирования банковских данных.
@@ -137,11 +138,12 @@ def main()-> None:
 
 
     # descriptions = transaction_descriptions(transactions)
-    descriptions = transaction_descriptions(transactions)
-    for _ in range(5):
-        print(next(descriptions))
+    # for _ in range(5):
+    #     print(next(descriptions))
 
 
+    for card_number in card_number_generator(0, 5):
+        print(card_number)
 
 
 if __name__ == "__main__":
