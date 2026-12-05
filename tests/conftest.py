@@ -27,3 +27,42 @@ def transactions_same_dates() -> list[dict]:
 def empty_transactions() -> list[dict]:
     """Пустой список — граничный случай."""
     return []
+
+
+@pytest.fixture
+def transactions_full() -> list[dict]:
+    """Транзакции с operationAmount и description — для тестов генераторов."""
+    return [
+        {
+            "id": 1,
+            "description": "Перевод организации",
+            "operationAmount": {
+                "amount": "9824.07",
+                "currency": {"name": "USD", "code": "USD"},
+            },
+        },
+        {
+            "id": 2,
+            "description": "Перевод со счета на счет",
+            "operationAmount": {
+                "amount": "1234.56",
+                "currency": {"name": "EUR", "code": "EUR"},
+            },
+        },
+        {
+            "id": 3,
+            "description": "Перевод с карты на карту",
+            "operationAmount": {
+                "amount": "567.89",
+                "currency": {"name": "RUB", "code": "RUB"},
+            },
+        },
+        {
+            "id": 4,
+            "description": "Перевод организации",
+            "operationAmount": {
+                "amount": "42.00",
+                "currency": {"name": "USD", "code": "USD"},
+            },
+        },
+    ]
