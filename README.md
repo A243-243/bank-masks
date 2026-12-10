@@ -37,8 +37,11 @@
 *   transaction_descriptions(count) — выдает описания всех транзакций из списка.
 *   card_number_generator(start, end) — генерирует номера карт в диапазоне от start до end включительно,
 *   в формате XXXX XXXX XXXX XXXX.
-*   
-*   
+
+Логирование вызовов функций (src/decorators.py)
+*   log(filename=None) — фабрика декоратора: при успешном вызове функции записывает в лог «имя ok», при ошибке —
+*   «имя error: тип ошибки. Inputs: …».
+*   Если filename не указан, лог выводится в консоль, если указан — дописывается в конец файла. 
 
 ## Пример работы
 
@@ -47,6 +50,7 @@ from src.masks import get_mask_card_number, get_mask_account
 from src.widget import get_date, mask_account_card
 from src.widget import get_date
 from src.generators import card_number_generator, filter_by_currency
+from src.decorators import log
 
 # 1. Маскирование данных
 card = "7000792289606361"
@@ -72,6 +76,22 @@ for c in card_number_generator(1, 3):
 
 # Пример фильтрации по валюте (предполагается наличие списка транзакций)
 # usd_trans = filter_by_currency(transactions, 'USD')
+# 4. Логирование вызовов
+from src.decorators import log
+
+@log(filename="mylog.txt")
+def my_function(x, y):
+    return x + y
+
+my_function(1, 2)      # в mylog.txt появится "my_function ok"
+my_function(1, "2")    # появится "my_function_error error: TypeError. Inputs: (1, '2'), {}"
+
+@log()
+def my_function_console(x, y):
+    return x + y
+
+my_function_console(1, 2)  # без файла лог печатается в консоль: "my_function_console ok"
+
 ```
 ## Тестирование
 

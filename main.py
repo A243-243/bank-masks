@@ -14,6 +14,7 @@ from src.widget import get_date, get_user_input, mask_account_card
 from src.generators import filter_by_currency
 from src.generators import transaction_descriptions
 from src.generators import card_number_generator
+from src.decorators import  log
 
 def main()-> None:
     """Запускает демонстрацию работы функций маскирования банковских данных.
@@ -145,6 +146,21 @@ def main()-> None:
     for card_number in card_number_generator(1, 5):
         print(card_number)
 
+
+@log(filename="mylog.txt")
+def my_function(x, y):
+    return x + y
+
+
+my_function(1, 2)          # успешный вызов: в mylog.txt появится "my_function ok"
+
+
+@log(filename="mylog.txt")
+def my_function_error(x, y):
+    return x + y
+
+
+my_function_error(1, "2")  # ошибочный вызов: добавится "my_function_error error: TypeError. Inputs: (1, '2'), {}"
 
 if __name__ == "__main__":
     main()
